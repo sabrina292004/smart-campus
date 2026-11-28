@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/class_item.dart';
 import '../services/schedule_storage.dart';
-import '../services/settings_service.dart';
 import 'class_form_dialog.dart';
 
 /// Returns the English day name for 1 (Monday) to 7 (Sunday).
@@ -140,16 +139,7 @@ class ScheduleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Class Schedule'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.brightness_6),
-            tooltip: 'Toggle theme',
-            onPressed: SettingsService.toggleDarkMode,
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Class Schedule')),
       body: ValueListenableBuilder<Box<ClassItem>>(
         valueListenable: scheduleBox.listenable(),
         builder: (_, box, _) => _buildBody(context, box),

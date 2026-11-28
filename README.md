@@ -39,9 +39,9 @@ and app theme securely.
 
 | Member | Focus | Branch | Key Files |
 | --- | --- | --- | --- |
-| Person A | Auth + Firestore Profile | `profile` | `lib/screens/profile_screen.dart` |
+| Person A | Auth + Firestore Profile + Theme Controller | `profile` | `lib/screens/profile_screen.dart`, `lib/services/settings_service.dart` |
 | Person B | Announcements + Bottom Nav | `announcements` | `lib/screens/home_shell.dart`, `lib/screens/announcements_screen.dart` |
-| Person C | Offline Schedule (Hive) + Theme Settings + README | `schedule` | `lib/screens/schedule_screen.dart`, `lib/services/settings_service.dart` |
+| Person C | Offline Schedule (Hive) + README | `schedule` | `lib/screens/schedule_screen.dart`, `lib/services/schedule_storage.dart` |
 | Person D | REST API + Light/Dark Theme + Report | `api-theme` | `lib/screens/campus_info_screen.dart`, `lib/theme/app_theme.dart` |
 
 ## Setup & Run
@@ -68,8 +68,7 @@ flutter run -d chrome -t lib/dev/schedule_dev_main.dart
 - **Person B (`lib/screens/home_shell.dart`):** Import `ScheduleScreen` from
   `screens/schedule_screen.dart` and use `const ScheduleScreen()`.
 - **Person D (`lib/main.dart`):**
-  1. Call `await initScheduleStorage();` and `await SettingsService.init();`
+  1. Call `await initScheduleStorage();` and `await ThemeController.instance.load();`
      before `runApp(...)`.
-  2. Wrap `MaterialApp` in `ValueListenableBuilder<ThemeMode>` listening to
-     `SettingsService.themeMode`, passing `themeMode: mode`, `theme: ...`, and
-     `darkTheme: ...`.
+  2. Wrap `MaterialApp` in `ListenableBuilder(listenable: ThemeController.instance, ...)`
+     and set `themeMode: ThemeController.instance.mode`.

@@ -2,13 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../screens/schedule_screen.dart';
 import '../services/schedule_storage.dart';
-import '../services/settings_service.dart';
 
-/// Launches the offline schedule and theme settings standalone for testing.
+/// Launches the offline schedule screen standalone for testing.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initScheduleStorage();
-  await SettingsService.init();
   runApp(const ScheduleDevApp());
 }
 
@@ -19,15 +17,10 @@ class ScheduleDevApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: SettingsService.themeMode,
-      builder: (_, mode, _) => MaterialApp(
-        title: 'Smart Campus Schedule',
-        themeMode: mode,
-        theme: ThemeData.light(useMaterial3: true),
-        darkTheme: ThemeData.dark(useMaterial3: true),
-        home: const ScheduleScreen(),
-      ),
+    return MaterialApp(
+      title: 'Smart Campus Schedule',
+      theme: ThemeData(useMaterial3: true),
+      home: const ScheduleScreen(),
     );
   }
 }
